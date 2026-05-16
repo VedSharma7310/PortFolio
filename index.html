@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Ved Sharma | AI/ML Portfolio</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#050816;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      width:400px;
+      height:400px;
+      background:#2563eb;
+      border-radius:50%;
+      filter:blur(140px);
+      top:-120px;
+      right:-100px;
+      opacity:0.35;
+      z-index:-1;
+    }
+
+    body::after{
+      content:'';
+      position:fixed;
+      width:400px;
+      height:400px;
+      background:#7c3aed;
+      border-radius:50%;
+      filter:blur(140px);
+      bottom:-120px;
+      left:-100px;
+      opacity:0.35;
+      z-index:-1;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    section{
+      padding:100px 8%;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(5,8,22,0.7);
+      backdrop-filter:blur(12px);
+      z-index:1000;
+      border-bottom:1px solid rgba(255,255,255,0.05);
+    }
+
+    .logo{
+    font-size:28px;
+    font-weight:800;
+
+    background:linear-gradient(90deg,#38bdf8,#8b5cf6);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    background-clip:text;
+    color:transparent;
+}
+
+    nav ul{
+      display:flex;
+      gap:30px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      color:#cbd5e1;
+      transition:0.3s;
+      font-weight:500;
+    }
+
+    nav ul li a:hover{
+      color:#38bdf8;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:50px;
+      padding-top:120px;
+    }
+
+    .hero-text{
+      flex:1;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:10px 18px;
+      border-radius:40px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      color:#38bdf8;
+      margin-bottom:25px;
+      font-size:14px;
+    }
+
+    .hero h1{
+      font-size:72px;
+      line-height:1.05;
+      margin-bottom:25px;
+      font-weight:800;
+    }
+
+    .hero h1 span{
+
+    background:linear-gradient(90deg,#38bdf8,#8b5cf6);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    background-clip:text;
+    color:transparent;
+}
+
+    .hero p{
+      color:#94a3b8;
+      line-height:1.8;
+      font-size:18px;
+      margin-bottom:35px;
+      max-width:700px;
+    }
+
+    .buttons{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:15px 30px;
+      border-radius:14px;
+      font-weight:600;
+      transition:0.3s;
+      display:inline-block;
+    }
+
+    .primary{
+      background:linear-gradient(90deg,#38bdf8,#8b5cf6);
+      color:white;
+    }
+
+    .primary:hover{
+      transform:translateY(-5px);
+      box-shadow:0 10px 30px rgba(56,189,248,0.35);
+    }
+
+    .secondary{
+      border:1px solid rgba(255,255,255,0.1);
+      color:#cbd5e1;
+    }
+
+    .secondary:hover{
+      background:rgba(255,255,255,0.05);
+    }
+
+    /* HERO CARD */
+
+    .hero-card{
+      width:360px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:28px;
+      padding:40px;
+      backdrop-filter:blur(12px);
+    }
+
+    .profile{
+      width:130px;
+      height:130px;
+      border-radius:50%;
+      object-fit:cover;
+      display:block;
+      margin:auto;
+      border:4px solid #38bdf8;
+      margin-bottom:25px;
+    }
+
+    .hero-card h3{
+      text-align:center;
+      font-size:28px;
+      margin-bottom:10px;
+    }
+
+    .hero-card p{
+      text-align:center;
+      color:#94a3b8;
+      margin-bottom:25px;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:15px;
+    }
+
+    .stat{
+      background:rgba(255,255,255,0.05);
+      padding:18px;
+      border-radius:16px;
+      text-align:center;
+    }
+
+    .stat h4{
+      color:#38bdf8;
+      margin-bottom:5px;
+      font-size:24px;
+    }
+
+    /* SECTION TITLE */
+
+    .title{
+      text-align:center;
+      font-size:48px;
+      margin-bottom:60px;
+      font-weight:800;
+    }
+
+    .title span{
+    background:linear-gradient(90deg,#38bdf8,#8b5cf6);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    background-clip:text;
+    color:transparent;
+}
+
+    /* ABOUT */
+
+    .about-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .glass{
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.06);
+      padding:35px;
+      border-radius:24px;
+      transition:0.3s;
+    }
+
+    .glass:hover{
+      transform:translateY(-8px);
+      border-color:#38bdf8;
+    }
+
+    .glass h3{
+      margin-bottom:18px;
+      font-size:24px;
+    }
+
+    .glass p{
+      color:#94a3b8;
+      line-height:1.8;
+    }
+
+    /* SKILLS */
+
+    .skills{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+    }
+
+    .skill{
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.06);
+      padding:35px;
+      border-radius:24px;
+      text-align:center;
+      transition:0.3s;
+    }
+
+    .skill:hover{
+      transform:translateY(-8px);
+      border-color:#8b5cf6;
+    }
+
+    .skill i{
+      font-size:50px;
+      margin-bottom:20px;
+      background:linear-gradient(90deg,#38bdf8,#8b5cf6);
+      color:#38bdf8;
+    }
+
+    .skill h3{
+      margin-bottom:10px;
+    }
+
+    .skill p{
+      color:#94a3b8;
+      font-size:14px;
+    }
+
+    /* PROJECTS */
+
+    .projects{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:30px;
+    }
+
+    .project{
+      background:rgba(255,255,255,0.04);
+      border-radius:28px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.06);
+      transition:0.3s;
+    }
+
+    .project:hover{
+      transform:translateY(-10px);
+      border-color:#38bdf8;
+    }
+
+    .project-top{
+      height:220px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:80px;
+      background:linear-gradient(135deg,#2563eb,#7c3aed);
+    }
+
+    .project-content{
+      padding:30px;
+    }
+
+    .project-content h3{
+      margin-bottom:15px;
+      font-size:24px;
+    }
+
+    .project-content p{
+      color:#94a3b8;
+      line-height:1.8;
+      margin-bottom:20px;
+    }
+
+    .tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .tag{
+      padding:8px 14px;
+      border-radius:40px;
+      background:rgba(255,255,255,0.05);
+      color:#38bdf8;
+      font-size:13px;
+    }
+
+    /* CONTACT */
+
+    .contact{
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.06);
+      border-radius:30px;
+      padding:60px;
+      text-align:center;
+    }
+
+    .contact h2{
+      font-size:42px;
+      margin-bottom:20px;
+    }
+
+    .contact p{
+      color:#94a3b8;
+      margin-bottom:35px;
+      font-size:18px;
+    }
+
+    .socials{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .socials a{
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:24px;
+      background:rgba(255,255,255,0.05);
+      transition:0.3s;
+    }
+
+    .socials a:hover{
+      transform:translateY(-6px);
+      background:linear-gradient(90deg,#38bdf8,#8b5cf6);
+    }
+
+    footer{
+      text-align:center;
+      padding:30px;
+      color:#64748b;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:1000px){
+
+      .hero{
+        flex-direction:column;
+        text-align:center;
+      }
+
+      nav ul{
+        display:none;
+      }
+
+      .hero h1{
+        font-size:52px;
+      }
+
+      .hero-card{
+        width:100%;
+        max-width:380px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <div class="logo">Ved Sharma</div>
+
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-text">
+
+      <div class="badge">
+        🚀 AI • Machine Learning • Full Stack Developer
+      </div>
+
+      <h1>
+        Building Intelligent
+        <span>AI Solutions</span>
+        For The Future
+      </h1>
+
+      <p>
+        I am Ved Sharma, an engineering student passionate about
+        Artificial Intelligence, Machine Learning, Web Development,
+        and modern digital innovation.
+      </p>
+
+      <div class="buttons">
+
+        <a href="#projects" class="btn primary">
+          View Projects
+        </a>
+
+        <a href="#contact" class="btn secondary">
+          Contact Me
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- HERO CARD -->
+
+    <div class="hero-card">
+
+      <img
+      src="https://i.imgur.com/6VBx3io.png"
+      class="profile"
+      alt="profile">
+
+      <h3>Ved Sharma</h3>
+
+      <p>AI/ML Developer & Engineering Student</p>
+
+      <div class="stats">
+
+        <div class="stat">
+          <h4>10+</h4>
+          <span>Projects</span>
+        </div>
+
+        <div class="stat">
+          <h4>AI</h4>
+          <span>Focused</span>
+        </div>
+
+        <div class="stat">
+          <h4>ML</h4>
+          <span>Learning</span>
+        </div>
+
+        <div class="stat">
+          <h4>Web</h4>
+          <span>Developer</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <h2 class="title">
+      About <span>Me</span>
+    </h2>
+
+    <div class="about-grid">
+
+      <div class="glass">
+
+        <h3>💡 Innovation</h3>
+
+        <p>
+          Passionate about solving real-world problems using
+          Artificial Intelligence and modern technologies.
+        </p>
+
+      </div>
+
+      <div class="glass">
+
+        <h3>🧠 AI & Machine Learning</h3>
+
+        <p>
+          Exploring intelligent systems, neural networks,
+          automation, and predictive technologies.
+        </p>
+
+      </div>
+
+      <div class="glass">
+
+        <h3>🌐 Web Development</h3>
+
+        <p>
+          Building responsive and modern websites with
+          beautiful UI and smooth user experiences.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+
+  <section id="skills">
+
+    <h2 class="title">
+      My <span>Skills</span>
+    </h2>
+
+    <div class="skills">
+
+      <div class="skill">
+        <i class="fa-brands fa-python"></i>
+        <h3>Python</h3>
+        <p>AI & Backend Development</p>
+      </div>
+
+      <div class="skill">
+        <i class="fa-solid fa-brain"></i>
+        <h3>Machine Learning</h3>
+        <p>Model Training & Analytics</p>
+      </div>
+
+      <div class="skill">
+        <i class="fa-solid fa-robot"></i>
+        <h3>Artificial Intelligence</h3>
+        <p>Smart Applications</p>
+      </div>
+
+      <div class="skill">
+        <i class="fa-brands fa-js"></i>
+        <h3>JavaScript</h3>
+        <p>Interactive Web Apps</p>
+      </div>
+
+      <div class="skill">
+        <i class="fa-solid fa-database"></i>
+        <h3>Data Science</h3>
+        <p>Data Visualization & Insights</p>
+      </div>
+
+      <div class="skill">
+        <i class="fa-solid fa-globe"></i>
+        <h3>Frontend Development</h3>
+        <p>Modern Responsive Websites</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROJECTS -->
+
+  <section id="projects">
+
+    <h2 class="title">
+      Featured <span>Projects</span>
+    </h2>
+
+    <div class="projects">
+
+      <!-- PROJECT 1 -->
+
+      <div class="project">
+
+        <div class="project-top">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
+
+        <div class="project-content">
+
+          <h3>CampusFoundary Parivesh</h3>
+
+          <p>
+            Smart campus ecosystem platform focused on
+            intelligent student interaction, digital services,
+            and smart campus management.
+          </p>
+
+          <div class="tags">
+            <span class="tag">AI Integration</span>
+            <span class="tag">Web Platform</span>
+            <span class="tag">Innovation</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- PROJECT 2 -->
+
+      <div class="project">
+
+        <div class="project-top">
+          <i class="fa-solid fa-brain"></i>
+        </div>
+
+        <div class="project-content">
+
+          <h3>AI Assistant</h3>
+
+          <p>
+            Intelligent assistant capable of handling
+            conversations, automation, and smart responses
+            using Natural Language Processing.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">NLP</span>
+            <span class="tag">Machine Learning</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- PROJECT 3 -->
+
+      <div class="project">
+
+        <div class="project-top">
+          <i class="fa-solid fa-chart-line"></i>
+        </div>
+
+        <div class="project-content">
+
+          <h3>ML Prediction Dashboard</h3>
+
+          <p>
+            Machine learning dashboard for intelligent
+            prediction, visualization, and data-driven insights.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Analytics</span>
+            <span class="tag">Dashboard</span>
+            <span class="tag">Data Science</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <div class="contact">
+
+      <h2>Let's Build The Future With AI</h2>
+
+      <p>
+        Open for collaborations, internships,
+        and innovative opportunities.
+      </p>
+
+      <div class="socials">
+
+    <!-- GitHub -->
+    <a href="https://github.com/yourusername" target="_blank">
+      <i class="fa-brands fa-github"></i>
+    </a>
+
+    <!-- LinkedIn -->
+    <a href="https://linkedin.com/in/yourprofile" target="_blank">
+      <i class="fa-brands fa-linkedin"></i>
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://instagram.com/yourusername" target="_blank">
+      <i class="fa-brands fa-instagram"></i>
+    </a>
+
+    <!-- Email -->
+    <a href="mailto:ss0811086@gmail.com@gmail.com">
+      <i class="fa-solid fa-envelope"></i>
+    </a>
+
+</div>
+
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 Ved Sharma • AI/ML Portfolio
+  </footer>
+
+</body>
+</html>
